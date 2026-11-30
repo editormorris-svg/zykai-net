@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="robots" content="noai, noimageai, noarchive">
+  <meta name="description" content="Deep Scan: the 60-item IPIP Big Five inventory with percentile radar, facets and educator work-style report. Part of ZYK Personality Compass. 100% on-device.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Scan — ZYK Big Five Inventory | ZhiAn YunKe 智安云科</title>
+<style>
+:root {
+  --bg: #07111f;
+  --panel: #0d1b2d;
+  --panel2: #10233a;
+  --text: #f4f7fb;
+  --muted: #a7b6c8;
+  --cyan: #4ed7c8;
+  --blue: #6aa6ff;
+  --line: #203853;
+  --gold: #f4c96b;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #06101d, #091626, #07111f);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color: #07111f;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(78, 215, 200, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 35, 58, 0.85);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Card */
+.card {
+  background: linear-gradient(160deg, var(--panel), var(--panel2));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  padding: 24px 20px;
+}
+
+@media (min-width: 720px) {
+  .app-shell {
+    padding: 24px 28px 48px;
+    gap: 24px;
+  }
+  .card {
+    padding: 32px;
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+.eyebrow--gold {
+  color: var(--gold);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  background: linear-gradient(135deg, var(--cyan), #57b8ff);
+  color: #07111f;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: rgba(13, 27, 45, 0.75);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(16, 35, 58, 0.95);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Views */
+.view:not(.is-active) {
+  display: none !important;
+}
+
+.quiz-card.is-active {
+  display: flex;
+}
+
+.report-stack.is-active {
+  display: flex;
+}
+
+/* Start View */
+.start-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.start-title {
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.start-sub {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 460px;
+}
+
+.howto-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  margin: 4px 0 8px;
+}
+
+.howto-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: 16px;
+  background: rgba(7, 17, 31, 0.45);
+  border: 1px solid var(--line);
+}
+
+.howto-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+}
+
+.howto-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+/* Quiz View */
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.progress-ring-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-box svg {
+  transform: rotate(-90deg);
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(32, 56, 83, 0.75);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  transition: width 0.2s ease;
+}
+
+.progress-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statement-stage {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.statement-text {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text);
+  max-width: 620px;
+}
+
+/* 5-point symbol scale */
+.scale-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0 4px;
+}
+
+.scale-extreme {
+  width: 28px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.scale-extreme--no {
+  color: var(--muted);
+}
+
+.scale-extreme--yes {
+  color: var(--cyan);
+}
+
+.scale-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .scale-wrap {
+    gap: 14px;
+  }
+  .scale-dots {
+    gap: 16px;
+  }
+}
+
+.dot-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(7, 17, 31, 0.55);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  padding: 0;
+}
+
+@media (min-width: 520px) {
+  .dot-btn {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+.dot-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(78, 215, 200, 0.12);
+  transform: scale(1.07);
+}
+
+.dot-btn.is-selected {
+  border-color: var(--gold);
+  background: rgba(244, 201, 107, 0.16);
+  transform: scale(1.08);
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(32, 56, 83, 0.6);
+}
+
+/* Report View */
+.report-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.report-header-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.report-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.report-title {
+  font-size: clamp(22px, 4.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.radar-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .radar-layout {
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+  }
+}
+
+.radar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 17, 31, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.radar-box svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.radar-caption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.educator-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.educator-chips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.edu-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(7, 17, 31, 0.55);
+  border: 1px solid var(--line);
+}
+
+.edu-chip-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(78, 215, 200, 0.14);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.edu-chip-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.report-privacy-row {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .report-privacy-row {
+    display: flex;
+  }
+}
+
+/* Factor cards */
+.factors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .factors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.factor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.factor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.factor-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.factor-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(106, 166, 255, 0.15);
+  border: 1px solid rgba(106, 166, 255, 0.35);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.factor-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.factor-pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.band-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.band-pill--low {
+  background: rgba(106, 166, 255, 0.16);
+  color: var(--blue);
+}
+
+.band-pill--mid {
+  background: rgba(78, 215, 200, 0.16);
+  color: var(--cyan);
+}
+
+.band-pill--high {
+  background: rgba(244, 201, 107, 0.18);
+  color: var(--gold);
+}
+
+.pct-num {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* Horizontal percentile bar */
+.bar-wrap {
+  position: relative;
+  padding: 8px 0 4px;
+}
+
+.bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(7, 17, 31, 0.75);
+  border: 1px solid var(--line);
+}
+
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+.bar-marker {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #07111f;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(244, 201, 107, 0.55);
+}
+
+.bar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Facets & Insights */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.facet-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(78, 215, 200, 0.1);
+  border: 1px solid rgba(78, 215, 200, 0.25);
+}
+
+.insight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--text);
+  background: rgba(7, 17, 31, 0.55);
+  border: 1px solid var(--line);
+}
+
+/* Credibility Footer */
+.site-footer {
+  margin-top: auto;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(13, 27, 45, 0.55);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.footer-norm {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .privacy-pill--header {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">ZY</div>
+      <div class="brand-text">
+        <span class="brand-name" id="brand-name"></span>
+        <span class="brand-sub" id="brand-sub"></span>
+      </div>
+    </div>
+    <div class="privacy-pill privacy-pill--header" id="header-privacy"></div>
+  </header>
+
+  <main>
+    <!-- START VIEW -->
+    <section id="view-start" class="view is-active card" aria-labelledby="start-title">
+      <div class="start-hero">
+        <span class="eyebrow eyebrow--gold" id="start-eyebrow"></span>
+        <h1 class="start-title" id="start-title"></h1>
+        <p class="start-sub" id="start-sub"></p>
+
+        <div class="howto-strip" id="howto-strip" aria-label="How it works"></div>
+
+        <button type="button" class="btn-primary" id="btn-start"></button>
+        <div class="privacy-pill" id="start-privacy"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view card quiz-card" aria-live="polite">
+      <div class="quiz-top">
+        <div class="progress-wrap">
+          <div class="progress-ring-box" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#203853" stroke-width="3.5"></circle>
+              <circle id="progress-ring-arc" cx="22" cy="22" r="18" fill="none" stroke="#4ed7c8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="113.097" stroke-dashoffset="113.097"></circle>
+            </svg>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+        <span class="progress-count" id="progress-count">1 / 60</span>
+      </div>
+
+      <div class="statement-stage">
+        <p class="statement-text" id="statement-text"></p>
+      </div>
+
+      <div class="scale-wrap" role="group" id="scale-group">
+        <span class="scale-extreme scale-extreme--no" aria-hidden="true">✕</span>
+        <div class="scale-dots" id="scale-dots"></div>
+        <span class="scale-extreme scale-extreme--yes" aria-hidden="true">✓</span>
+      </div>
+
+      <div class="quiz-footer">
+        <button type="button" class="btn-secondary" id="btn-back"></button>
+        <span class="eyebrow" id="quiz-kicker"></span>
+      </div>
+    </section>
+
+    <!-- REPORT VIEW -->
+    <section id="view-report" class="view report-stack" aria-labelledby="report-title">
+      <div class="card report-header-card">
+        <div class="report-head-top">
+          <div>
+            <span class="eyebrow eyebrow--gold" id="report-eyebrow"></span>
+            <h2 class="report-title" id="report-title"></h2>
+          </div>
+          <div class="report-actions">
+            <button type="button" class="btn-primary" id="btn-export"></button>
+            <button type="button" class="btn-secondary" id="btn-retake"></button>
+          </div>
+        </div>
+
+        <div class="radar-layout">
+          <div class="radar-box">
+            <div id="radar-svg-host"></div>
+            <div class="radar-caption" id="radar-caption"></div>
+          </div>
+          <div class="educator-strip">
+            <span class="eyebrow" id="edu-eyebrow"></span>
+            <div class="educator-chips" id="edu-chips"></div>
+            <div class="report-privacy-row">
+              <div class="privacy-pill" id="report-privacy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="factors-grid" id="factors-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="eyebrow" id="footer-eyebrow"></div>
+    <div class="footer-refs" id="footer-refs"></div>
+    <div class="footer-norm" id="footer-norm"></div>
+    <div id="footer-disclaimer"></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const I18N = {
+    en: {
+      brandName: "ZhiAn YunKe 智安云科",
+      brandSub: "ZYK Portal · Deep Scan",
+      privacyBadge: "🔒 100% on your device — nothing uploaded",
+      startEyebrow: "IPIP-60 Big Five Profile",
+      startTitle: "Deep Scan",
+      startSub: "Sixty concise statements. Five core traits. Instant visual profile.",
+      startBtn: "Start Deep Scan",
+      howto: [
+        { key: "items", label: "60 Quick Items" },
+        { key: "scale", label: "5-Dot Tap Scale" },
+        { key: "local", label: "Local Visual Report" }
+      ],
+      backBtn: "← Back",
+      quizKicker: "One tap advances",
+      scaleGroupLabel: "Rate how accurately the statement describes you from 1 to 5",
+      scaleAria: ["1 — Strongly inaccurate", "2 — Inaccurate", "3 — Neutral", "4 — Accurate", "5 — Strongly accurate"],
+      reportEyebrow: "Personal Trait Map",
+      reportTitle: "Deep Scan Profile",
+      exportBtn: "Download PNG",
+      retakeBtn: "Retake",
+      radarCaption: "Percentile rings: 25 · 50 · 75 · 100",
+      eduEyebrow: "Work & learning style",
+      pctSuffix: "th %ile",
+      bands: {
+        low: "Lower",
+        mid: "Balanced",
+        high: "Higher"
+      },
+      factors: {
+        O: {
+          name: "Openness",
+          facets: ["Imagination", "Intellect"],
+          insights: {
+            low: [
+              { icon: "🧭", text: "Favors proven practical methods" },
+              { icon: "🧱", text: "Grounded in concrete outcomes" }
+            ],
+            mid: [
+              { icon: "⚖️", text: "Blends curiosity with practicality" },
+              { icon: "🔄", text: "Adapts ideas to real constraints" }
+            ],
+            high: [
+              { icon: "✨", text: "Energized by abstract concepts" },
+              { icon: "🔭", text: "Explores novel angles readily" }
+            ]
+          }
+        },
+        C: {
+          name: "Conscientiousness",
+          facets: ["Orderliness", "Self-Discipline"],
+          insights: {
+            low: [
+              { icon: "🌊", text: "Prefers flexible open workflows" },
+              { icon: "⚡", text: "Improvises well on the fly" }
+            ],
+            mid: [
+              { icon: "🗂️", text: "Balances structure with flexibility" },
+              { icon: "🎯", text: "Reliable on key priorities" }
+            ],
+            high: [
+              { icon: "📐", text: "Systematic and detail-focused" },
+              { icon: "✅", text: "Sustains disciplined follow-through" }
+            ]
+          }
+        },
+        E: {
+          name: "Extraversion",
+          facets: ["Gregariousness", "Assertiveness"],
+          insights: {
+            low: [
+              { icon: "🎧", text: "Recharges in quiet focus" },
+              { icon: "💬", text: "Prefers small-group depth" }
+            ],
+            mid: [
+              { icon: "🔀", text: "Shifts smoothly between solo and team" },
+              { icon: "🤝", text: "Engages selectively with groups" }
+            ],
+            high: [
+              { icon: "☀️", text: "Energized by lively collaboration" },
+              { icon: "📣", text: "Initiates group momentum easily" }
+            ]
+          }
+        },
+        A: {
+          name: "Agreeableness",
+          facets: ["Trust", "Altruism"],
+          insights: {
+            low: [
+              { icon: "🛡️", text: "Direct and candid in critique" },
+              { icon: "🔍", text: "Questions assumptions independently" }
+            ],
+            mid: [
+              { icon: "⚖️", text: "Pairs empathy with clear boundaries" },
+              { icon: "🤝", text: "Cooperative yet objective" }
+            ],
+            high: [
+              { icon: "💛", text: "Attuned to others' perspectives" },
+              { icon: "🌱", text: "Builds warm, supportive rapport" }
+            ]
+          }
+        },
+        N: {
+          name: "Emotional Reactivity",
+          facets: ["Anxiety", "Vulnerability"],
+          insights: {
+            low: [
+              { icon: "⚓", text: "Steady under sudden pressure" },
+              { icon: "🌤️", text: "Recovers rapidly from setbacks" }
+            ],
+            mid: [
+              { icon: "🎚️", text: "Responsive yet generally composed" },
+              { icon: "🧭", text: "Notices stress signals early" }
+            ],
+            high: [
+              { icon: "📡", text: "Highly alert to potential risks" },
+              { icon: "🫶", text: "Benefits from calm recovery buffers" }
+            ]
+          }
+        }
+      },
+      educatorChips: {
+        O_high: { icon: "💡", text: "Inquiry-driven lesson & project design" },
+        O_low: { icon: "🛠️", text: "Hands-on, concrete skill scaffolding" },
+        C_high: { icon: "📋", text: "Clear syllabus pacing & rubric rigor" },
+        C_low: { icon: "🧩", text: "Adaptive pacing for emergent discussions" },
+        E_high: { icon: "🗣️", text: "High-energy seminars & active facilitation" },
+        E_low: { icon: "📝", text: "Deep 1-on-1 coaching & written reflection" },
+        A_high: { icon: "🤝", text: "Warm mentoring & psychological safety" },
+        A_low: { icon: "⚖️", text: "Candid feedback & rigorous debate" },
+        N_low: { icon: "⚓", text: "Calm anchor during classroom friction" },
+        N_high: { icon: "🔎", text: "Early radar for student stress cues" }
+      },
+      footerEyebrow: "Psychometric Lineage",
+      references: [
+        "Goldberg (1999) IPIP",
+        "Costa & McCrae (1992) NEO-PI-R",
+        "Soto & John (2017) BFI-2",
+        "Gosling et al. (2003) TIPI"
+      ],
+      normLabel: "Sample-normal approximation — not clinical norms",
+      disclaimer: "Self-reflection instrument — not clinical or diagnostic. No affiliation implied.",
+      exportFilename: "zyk-deepscan-report.png"
+    }
+  };
+
+  /* Auditable 60-item public-domain IPIP bank (12 per factor: 6 '+', 6 '-') */
+  const BANK = [
+    { "id": 1,  "text": "Am the life of the party.", "factor": "E", "key": "+" },
+    { "id": 2,  "text": "Am interested in people.", "factor": "A", "key": "+" },
+    { "id": 3,  "text": "Like order.", "factor": "C", "key": "+" },
+    { "id": 4,  "text": "Get stressed out easily.", "factor": "N", "key": "+" },
+    { "id": 5,  "text": "Have a vivid imagination.", "factor": "O", "key": "+" },
+    { "id": 6,  "text": "Keep in the background.", "factor": "E", "key": "-" },
+    { "id": 7,  "text": "Insult people.", "factor": "A", "key": "-" },
+    { "id": 8,  "text": "Leave my belongings around.", "factor": "C", "key": "-" },
+    { "id": 9,  "text": "Am relaxed most of the time.", "factor": "N", "key": "-" },
+    { "id": 10, "text": "Have difficulty understanding abstract ideas.", "factor": "O", "key": "-" },
+
+    { "id": 11, "text": "Feel comfortable around people.", "factor": "E", "key": "+" },
+    { "id": 12, "text": "Sympathize with others' feelings.", "factor": "A", "key": "+" },
+    { "id": 13, "text": "Am always prepared.", "factor": "C", "key": "+" },
+    { "id": 14, "text": "Have frequent mood swings.", "factor": "N", "key": "+" },
+    { "id": 15, "text": "Have a rich vocabulary.", "factor": "O", "key": "+" },
+    { "id": 16, "text": "Have little to say.", "factor": "E", "key": "-" },
+    { "id": 17, "text": "Feel little concern for others.", "factor": "A", "key": "-" },
+    { "id": 18, "text": "Make a mess of things.", "factor": "C", "key": "-" },
+    { "id": 19, "text": "Seldom feel blue.", "factor": "N", "key": "-" },
+    { "id": 20, "text": "Am not interested in abstract ideas.", "factor": "O", "key": "-" },
+
+    { "id": 21, "text": "Start conversations.", "factor": "E", "key": "+" },
+    { "id": 22, "text": "Have a soft heart.", "factor": "A", "key": "+" },
+    { "id": 23, "text": "Pay attention to details.", "factor": "C", "key": "+" },
+    { "id": 24, "text": "Worry about things.", "factor": "N", "key": "+" },
+    { "id": 25, "text": "Have excellent ideas.", "factor": "O", "key": "+" },
+    { "id": 26, "text": "Don't talk a lot.", "factor": "E", "key": "-" },
+    { "id": 27, "text": "Am not interested in other people's problems.", "factor": "A", "key": "-" },
+    { "id": 28, "text": "Often forget to put things back in their proper place.", "factor": "C", "key": "-" },
+    { "id": 29, "text": "Am not easily bothered by things.", "factor": "N", "key": "-" },
+    { "id": 30, "text": "Do not have a good imagination.", "factor": "O", "key": "-" },
+
+    { "id": 31, "text": "Talk to a lot of different people at parties.", "factor": "E", "key": "+" },
+    { "id": 32, "text": "Take time out for others.", "factor": "A", "key": "+" },
+    { "id": 33, "text": "Get chores done right away.", "factor": "C", "key": "+" },
+    { "id": 34, "text": "Am easily disturbed.", "factor": "N", "key": "+" },
+    { "id": 35, "text": "Am quick to understand things.", "factor": "O", "key": "+" },
+    { "id": 36, "text": "Don't like to draw attention to myself.", "factor": "E", "key": "-" },
+    { "id": 37, "text": "Am not really interested in others.", "factor": "A", "key": "-" },
+    { "id": 38, "text": "Shirk my duties.", "factor": "C", "key": "-" },
+    { "id": 39, "text": "Rarely get irritated.", "factor": "N", "key": "-" },
+    { "id": 40, "text": "Avoid philosophical discussions.", "factor": "O", "key": "-" },
+
+    { "id": 41, "text": "Don't mind being the center of attention.", "factor": "E", "key": "+" },
+    { "id": 42, "text": "Feel others' emotions.", "factor": "A", "key": "+" },
+    { "id": 43, "text": "Follow a schedule.", "factor": "C", "key": "+" },
+    { "id": 44, "text": "Get upset easily.", "factor": "N", "key": "+" },
+    { "id": 45, "text": "Spend time reflecting on things.", "factor": "O", "key": "+" },
+    { "id": 46, "text": "Am quiet around strangers.", "factor": "E", "key": "-" },
+    { "id": 47, "text": "Get back at others.", "factor": "A", "key": "-" },
+    { "id": 48, "text": "Waste my time.", "factor": "C", "key": "-" },
+    { "id": 49, "text": "Remain calm under pressure.", "factor": "N", "key": "-" },
+    { "id": 50, "text": "Do not like art.", "factor": "O", "key": "-" },
+
+    { "id": 51, "text": "Make friends easily.", "factor": "E", "key": "+" },
+    { "id": 52, "text": "Make people feel at ease.", "factor": "A", "key": "+" },
+    { "id": 53, "text": "Am exacting in my work.", "factor": "C", "key": "+" },
+    { "id": 54, "text": "Often feel blue.", "factor": "N", "key": "+" },
+    { "id": 55, "text": "Am full of ideas.", "factor": "O", "key": "+" },
+    { "id": 56, "text": "Avoid crowds.", "factor": "E", "key": "-" },
+    { "id": 57, "text": "Hold a grudge.", "factor": "A", "key": "-" },
+    { "id": 58, "text": "Find it difficult to get down to work.", "factor": "C", "key": "-" },
+    { "id": 59, "text": "Seldom get mad.", "factor": "N", "key": "-" },
+    { "id": 60, "text": "Rarely look for a deeper meaning in things.", "factor": "O", "key": "-" }
+  ];
+
+  const FACTORS = ["O", "C", "E", "A", "N"];
+  const NORM_MEAN = 36;
+  const NORM_SD = 8;
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 18;
+
+  const state = {
+    lang: "en",
+    index: 0,
+    answers: [],
+    advancing: false,
+    currentResult: null
+  };
+
+  function t() {
+    return I18N[state.lang] || I18N.en;
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function setText(id, text) {
+    const el = $(id);
+    if (el) el.textContent = text;
+  }
+
+  /* Accurate error function (Abramowitz & Stegun 7.1.26) & standard normal CDF */
+  function erf(x) {
+    const sign = x < 0 ? -1 : 1;
+    const ax = Math.abs(x);
+    const a1 = 0.254829592;
+    const a2 = -0.284496736;
+    const a3 = 1.421413741;
+    const a4 = -1.453152027;
+    const a5 = 1.061405429;
+    const p = 0.3275911;
+    const k = 1 / (1 + p * ax);
+    const y = 1 - (((((a5 * k + a4) * k) + a3) * k + a2) * k + a1) * k * Math.exp(-ax * ax);
+    return sign * y;
+  }
+
+  function normalCDF(z) {
+    return 0.5 * (1 + erf(z / Math.SQRT2));
+  }
+
+  function bandForPercentile(pct) {
+    if (pct < 35) return "low";
+    if (pct > 65) return "high";
+    return "mid";
+  }
+
+  function scoreAnswers(answers) {
+    const raw = { O: 0, C: 0, E: 0, A: 0, N: 0 };
+    const tScores = { O: 50, C: 50, E: 50, A: 50, N: 50 };
+    const percentile = { O: 50, C: 50, E: 50, A: 50, N: 50 };
+    const keyed = [];
+
+    const safeAnswers = Array.isArray(answers) ? answers : [];
+
+    for (let i = 0; i < BANK.length; i++) {
+      const item = BANK[i];
+      const v = Number(safeAnswers[i]);
+      const clamped = Number.isFinite(v) ? Math.min(5, Math.max(1, Math.round(v))) : 3;
+      const scored = item.key === "-" ? (6 - clamped) : clamped;
+      keyed.push(scored);
+      raw[item.factor] += scored;
+    }
+
+    for (let i = 0; i < FACTORS.length; i++) {
+      const f = FACTORS[i];
+      const z = (raw[f] - NORM_MEAN) / NORM_SD;
+      tScores[f] = Math.round((50 + 10 * z) * 10) / 10;
+      const pct = Math.round(normalCDF(z) * 100);
+      percentile[f] = Math.min(99, Math.max(1, pct));
+    }
+
+    return { raw, t: tScores, percentile, keyed };
+  }
+
+  function pickEducatorChips(percentiles) {
+    const dict = t().educatorChips;
+    const ranked = FACTORS.map(function (f) {
+      const p = percentiles[f];
+      return {
+        factor: f,
+        pct: p,
+        dist: Math.abs(p - 50),
+        dir: p >= 50 ? "high" : "low"
+      };
+    }).sort(function (a, b) {
+      return b.dist - a.dist;
+    });
+
+    const chosen = [];
+    for (let i = 0; i < 3 && i < ranked.length; i++) {
+      const key = ranked[i].factor + "_" + ranked[i].dir;
+      if (dict[key]) chosen.push(dict[key]);
+    }
+    return chosen;
+  }
+
+  function showView(viewId) {
+    const views = document.querySelectorAll(".view");
+    for (let i = 0; i < views.length; i++) {
+      views[i].classList.toggle("is-active", views[i].id === viewId);
+    }
+  }
+
+  function buildHowToIcons() {
+    const icons = {
+      items: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>',
+      scale: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="4" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="12" r="2.8" fill="currentColor" fill-opacity="0.45"/><circle cx="17.5" cy="12" r="3.8" fill="currentColor"/></svg>',
+      local: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12,3 20,9 17,19 7,19 4,9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>'
+    };
+    const host = $("howto-strip");
+    if (!host) return;
+    host.innerHTML = "";
+    const list = t().howto;
+    for (let i = 0; i < list.length; i++) {
+      const div = document.createElement("div");
+      div.className = "howto-item";
+      div.innerHTML = '<div class="howto-icon" aria-hidden="true">' + (icons[list[i].key] || "") + '</div><div class="howto-label"></div>';
+      div.querySelector(".howto-label").textContent = list[i].label;
+      host.appendChild(div);
+    }
+  }
+
+  function buildDotSVG(level) {
+    /* 5 dots growing in size and fill: ○ ◔ ◑ ◕ ● */
+    const radii = [9, 10.5, 12, 13.5, 15];
+    const r = radii[level - 1];
+    const cx = 18;
+    const cy = 18;
+    let fillShape = "";
+
+    if (level === 2) {
+      /* 1/4 pie */
+      fillShape = '<path d="M ' + cx + ' ' + cy + ' L ' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + ' Z" fill="#4ed7c8"/>';
+    } else if (level === 3) {
+      /* 1/2 pie */
+      fillShape = '<path d="M ' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (cy + r) + ' Z" fill="#4ed7c8"/>';
+    } else if (level === 4) {
+      /* 3/4 pie */
+      fillShape = '<path d="M ' + cx + ' ' + cy + ' L ' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 1 1 ' + (cx - r) + ' ' + cy + ' Z" fill="#4ed7c8"/>';
+    } else if (level === 5) {
+      fillShape = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#4ed7c8"/>';
+    }
+
+    const stroke = level === 5 ? "#4ed7c8" : (level === 1 ? "#a7b6c8" : "#6aa6ff");
+    return (
+      '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
+        fillShape +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + stroke + '" stroke-width="2"/>' +
+      '</svg>'
+    );
+  }
+
+  function buildScaleButtons() {
+    const host = $("scale-dots");
+    if (!host) return;
+    host.innerHTML = "";
+    const labels = t().scaleAria;
+    for (let v = 1; v <= 5; v++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dot-btn";
+      btn.dataset.value = String(v);
+      btn.setAttribute("aria-label", labels[v - 1]);
+      btn.innerHTML = buildDotSVG(v);
+      btn.addEventListener("click", function () {
+        handleAnswer(v, btn);
+      });
+      host.appendChild(btn);
+    }
+  }
+
+  function renderQuestion() {
+    const item = BANK[state.index];
+    if (!item) return;
+
+    const currentNum = state.index + 1;
+    const ratio = state.index / BANK.length;
+
+    setText("progress-count", currentNum + " / " + BANK.length);
+    setText("statement-text", item.text);
+
+    const fill = $("progress-bar-fill");
+    if (fill) fill.style.width = (ratio * 100).toFixed(2) + "%";
+
+    const arc = $("progress-ring-arc");
+    if (arc) arc.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+
+    const backBtn = $("btn-back");
+    if (backBtn) backBtn.disabled = state.index === 0;
+
+    const dots = document.querySelectorAll(".dot-btn");
+    const prevVal = state.answers[state.index];
+    for (let i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle("is-selected", Number(dots[i].dataset.value) === prevVal);
+    }
+  }
+
+  function handleAnswer(val, btnEl) {
+    if (state.advancing) return;
+    state.advancing = true;
+    state.answers[state.index] = val;
+
+    if (btnEl) {
+      const dots = document.querySelectorAll(".dot-btn");
+      for (let i = 0; i < dots.length; i++) dots[i].classList.remove("is-selected");
+      btnEl.classList.add("is-selected");
+    }
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const delay = reduced ? 0 : 120;
+
+    window.setTimeout(function () {
+      state.advancing = false;
+      if (state.index < BANK.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        const res = scoreAnswers(state.answers);
+        renderReport(res);
+      }
+    }, delay);
+  }
+
+  function handleBack() {
+    if (state.advancing || state.index <= 0) return;
+    state.index -= 1;
+    renderQuestion();
+  }
+
+  function buildRadarSVG(percentiles) {
+    const size = 320;
+    const cx = 160;
+    const cy = 160;
+    const maxR = 104;
+    const rings = [25, 50, 75, 100];
+    const startAngle = -Math.PI / 2;
+
+    function polar(pct, idx) {
+      const angle = startAngle + (idx * 2 * Math.PI) / 5;
+      const r = (pct / 100) * maxR;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    }
+
+    let svg = '<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="Big Five Percentile Radar Chart">';
+    svg += '<defs>' +
+      '<linearGradient id="zykRadarFill" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#4ed7c8" stop-opacity="0.45"/>' +
+        '<stop offset="100%" stop-color="#6aa6ff" stop-opacity="0.32"/>' +
+      '</linearGradient>' +
+    '</defs>';
+
+    /* Concentric percentile rings */
+    for (let i = 0; i < rings.length; i++) {
+      const r = (rings[i] / 100) * maxR;
+      const stroke = rings[i] === 50 ? "#35557a" : "#203853";
+      const dash = rings[i] === 50 ? ' stroke-dasharray="4 4"' : "";
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" stroke="' + stroke + '" stroke-width="1.2"' + dash + '/>';
+    }
+
+    /* Axes */
+    for (let i = 0; i < FACTORS.length; i++) {
+      const pt = polar(100, i);
+      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + pt.x.toFixed(1) + '" y2="' + pt.y.toFixed(1) + '" stroke="#203853" stroke-width="1"/>';
+    }
+
+    /* Data polygon */
+    const polyPts = [];
+    const nodes = [];
+    for (let i = 0; i < FACTORS.length; i++) {
+      const f = FACTORS[i];
+      const p = percentiles[f] || 50;
+      const pt = polar(p, i);
+      polyPts.push(pt.x.toFixed(1) + "," + pt.y.toFixed(1));
+      nodes.push({ x: pt.x, y: pt.y, factor: f, pct: p });
+    }
+
+    svg += '<polygon points="' + polyPts.join(" ") + '" fill="url(#zykRadarFill)" stroke="#4ed7c8" stroke-width="2.5" stroke-linejoin="round"/>';
+
+    /* Vertices & labels */
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      svg += '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="5" fill="#f4c96b" stroke="#07111f" stroke-width="2"/>';
+      const lbl = polar(125, i);
+      svg += '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y - 3).toFixed(1) + '" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="800">' + n.factor + '</text>';
+      svg += '<text x="' + lbl.x.toFixed(1) + '" y="' + (lbl.y + 12).toFixed(1) + '" text-anchor="middle" fill="#4ed7c8" font-size="11" font-weight="700">' + n.pct + '%</text>';
+    }
+
+    svg += "</svg>";
+    return svg;
+  }
+
+  function renderReport(result) {
+    if (!result || !result.percentile) return;
+    state.currentResult = result;
+
+    const str = t();
+    const radarHost = $("radar-svg-host");
+    if (radarHost) radarHost.innerHTML = buildRadarSVG(result.percentile);
+
+    /* Educator strip */
+    const eduHost = $("edu-chips");
+    if (eduHost) {
+      eduHost.innerHTML = "";
+      const chips = pickEducatorChips(result.percentile);
+      for (let i = 0; i < chips.length; i++) {
+        const div = document.createElement("div");
+        div.className = "edu-chip";
+        div.innerHTML = '<div class="edu-chip-icon" aria-hidden="true"></div><div class="edu-chip-text"></div>';
+        div.querySelector(".edu-chip-icon").textContent = chips[i].icon;
+        div.querySelector(".edu-chip-text").textContent = chips[i].text;
+        eduHost.appendChild(div);
+      }
+    }
+
+    /* Factor cards (percentiles & bands ONLY — never raw sums) */
+    const grid = $("factors-grid");
+    if (grid) {
+      grid.innerHTML = "";
+      for (let i = 0; i < FACTORS.length; i++) {
+        const f = FACTORS[i];
+        const pct = result.percentile[f];
+        const band = bandForPercentile(pct);
+        const fMeta = str.factors[f];
+        const insights = fMeta.insights[band] || [];
+
+        const card = document.createElement("article");
+        card.className = "card factor-card";
+
+        let facetHTML = "";
+        for (let j = 0; j < fMeta.facets.length; j++) {
+          facetHTML += '<span class="facet-chip">' + fMeta.facets[j] + '</span>';
+        }
+
+        let insightHTML = "";
+        for (let k = 0; k < insights.length && k < 3; k++) {
+          insightHTML += '<span class="insight-chip"><span aria-hidden="true">' + insights[k].icon + '</span><span>' + insights[k].text + '</span></span>';
+        }
+
+        card.innerHTML =
+          '<div class="factor-head">' +
+            '<div class="factor-id-wrap">' +
+              '<span class="factor-badge">' + f + '</span>' +
+              '<h3 class="factor-name">' + fMeta.name + '</h3>' +
+            '</div>' +
+            '<div class="factor-pct">' +
+              '<span class="band-pill band-pill--' + band + '">' + str.bands[band] + '</span>' +
+              '<span class="pct-num">' + pct + '%</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bar-wrap">' +
+            '<div class="bar-track">' +
+              '<div class="bar-fill" style="width:' + pct + '%"></div>' +
+              '<div class="bar-marker" style="left:' + pct + '%"></div>' +
+            '</div>' +
+            '<div class="bar-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>' +
+          '</div>' +
+          '<div class="chip-row">' + facetHTML + '</div>' +
+          '<div class="chip-row">' + insightHTML + '</div>';
+
+        grid.appendChild(card);
+      }
+    }
+
+    showView("view-report");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function exportPNG(triggerDownload) {
+    const res = state.currentResult || scoreAnswers(new Array(60).fill(3));
+    const str = t();
+    const W = 1200;
+    const H = 1480;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const font = 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+
+    /* Background */
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#06101d");
+    bgGrad.addColorStop(0.5, "#091626");
+    bgGrad.addColorStop(1, "#07111f");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Header Brand Mark */
+    const markGrad = ctx.createLinearGradient(56, 48, 108, 100);
+    markGrad.addColorStop(0, "#4ed7c8");
+    markGrad.addColorStop(1, "#6aa6ff");
+    roundRect(ctx, 56, 48, 52, 52, 14);
+    ctx.fillStyle = markGrad;
+    ctx.fill();
+
+    ctx.fillStyle = "#07111f";
+    ctx.font = "800 22px " + font;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("ZY", 82, 75);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#f4f7fb";
+    ctx.font = "700 24px " + font;
+    ctx.fillText(str.brandName, 124, 73);
+    ctx.fillStyle = "#4ed7c8";
+    ctx.font = "700 13px " + font;
+    ctx.fillText(str.brandSub.toUpperCase(), 124, 95);
+
+    /* Right title */
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#f4c96b";
+    ctx.font = "700 13px " + font;
+    ctx.fillText(str.reportEyebrow.toUpperCase(), W - 56, 68);
+    ctx.fillStyle = "#f4f7fb";
+    ctx.font = "800 28px " + font;
+    ctx.fillText(str.reportTitle, W - 56, 98);
+    ctx.textAlign = "left";
+
+    /* Top summary panel */
+    const panelGrad = ctx.createLinearGradient(56, 130, W - 56, 560);
+    panelGrad.addColorStop(0, "#0d1b2d");
+    panelGrad.addColorStop(1, "#10233a");
+    roundRect(ctx, 56, 130, W - 112, 430, 22);
+    ctx.fillStyle = panelGrad;
+    ctx.fill();
+    ctx.strokeStyle = "#203853";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    /* Radar on left of top panel */
+    const rcx = 290;
+    const rcy = 345;
+    const rMax = 135;
+    const startA = -Math.PI / 2;
+
+    function rPolar(pct, idx) {
+      const a = startA + (idx * 2 * Math.PI) / 5;
+      const r = (pct / 100) * rMax;
+      return { x: rcx + r * Math.cos(a), y: rcy + r * Math.sin(a) };
+    }
+
+    const rings = [25, 50, 75, 100];
+    for (let i = 0; i < rings.length; i++) {
+      ctx.beginPath();
+      ctx.arc(rcx, rcy, (rings[i] / 100) * rMax, 0, Math.PI * 2);
+      ctx.strokeStyle = rings[i] === 50 ? "#35557a" : "#203853";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < FACTORS.length; i++) {
+      const p = rPolar(100, i);
+      ctx.beginPath();
+      ctx.moveTo(rcx, rcy);
+      ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = "#203853";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i < FACTORS.length; i++) {
+      const p = rPolar(res.percentile[FACTORS[i]], i);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(78, 215, 200, 0.32)";
+    ctx.fill();
+    ctx.strokeStyle = "#4ed7c8";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    for (let i = 0; i < FACTORS.length; i++) {
+      const f = FACTORS[i];
+      const pct = res.percentile[f];
+      const pt = rPolar(pct, i);
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4c96b";
+      ctx.fill();
+      ctx.strokeStyle = "#07111f";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const lp = rPolar(124, i);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f4f7fb";
+      ctx.font = "800 16px " + font;
+      ctx.fillText(f, lp.x, lp.y - 3);
+      ctx.fillStyle = "#4ed7c8";
+      ctx.font = "700 14px " + font;
+      ctx.fillText(pct + "%", lp.x, lp.y + 15);
+    }
+    ctx.textAlign = "left";
+
+    /* Educator strip on right of top panel */
+    ctx.fillStyle = "#4ed7c8";
+    ctx.font = "700 14px " + font;
+    ctx.fillText(str.eduEyebrow.toUpperCase(), 540, 192);
+
+    const eduChips = pickEducatorChips(res.percentile);
+    for (let i = 0; i < eduChips.length; i++) {
+      const y = 216 + i * 82;
+      roundRect(ctx, 540, y, 560, 66, 16);
+      ctx.fillStyle = "rgba(7, 17, 31, 0.62)";
+      ctx.fill();
+      ctx.strokeStyle = "#203853";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f4f7fb";
+      ctx.font = "600 19px " + font;
+      ctx.fillText(eduChips[i].icon + "  " + eduChips[i].text, 564, y + 40);
+    }
+
+    ctx.fillStyle = "#a7b6c8";
+    ctx.font = "600 15px " + font;
+    ctx.fillText(str.privacyBadge, 540, 514);
+
+    /* 5 Factor Bars */
+    let cardY = 588;
+    const cardH = 132;
+    const gap = 16;
+
+    for (let i = 0; i < FACTORS.length; i++) {
+      const f = FACTORS[i];
+      const pct = res.percentile[f];
+      const band = bandForPercentile(pct);
+      const fMeta = str.factors[f];
+      const insights = fMeta.insights[band] || [];
+
+      roundRect(ctx, 56, cardY, W - 112, cardH, 18);
+      ctx.fillStyle = "#0e1e33";
+      ctx.fill();
+      ctx.strokeStyle = "#203853";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      /* Title & facets */
+      ctx.fillStyle = "#6aa6ff";
+      ctx.font = "800 20px " + font;
+      ctx.fillText(f, 84, cardY + 38);
+
+      ctx.fillStyle = "#f4f7fb";
+      ctx.font = "700 20px " + font;
+      ctx.fillText(fMeta.name, 114, cardY + 38);
+
+      ctx.fillStyle = "#4ed7c8";
+      ctx.font = "600 14px " + font;
+      ctx.fillText(fMeta.facets.join("  ·  "), 340, cardY + 37);
+
+      /* Percentile & band */
+      ctx.textAlign = "right";
+      ctx.fillStyle = band === "high" ? "#f4c96b" : (band === "mid" ? "#4ed7c8" : "#6aa6ff");
+      ctx.font = "700 15px " + font;
+      ctx.fillText(str.bands[band].toUpperCase(), W - 150, cardY + 37);
+      ctx.fillStyle = "#f4f7fb";
+      ctx.font = "800 22px " + font;
+      ctx.fillText(pct + "%", W - 84, cardY + 39);
+      ctx.textAlign = "left";
+
+      /* Bar */
+      const bx = 84;
+      const by = cardY + 60;
+      const bw = W - 168;
+      const bh = 12;
+      roundRect(ctx, bx, by, bw, bh, 6);
+      ctx.fillStyle = "#07111f";
+      ctx.fill();
+
+      const fillW = Math.max(12, (pct / 100) * bw);
+      const bGrad = ctx.createLinearGradient(bx, by, bx + bw, by);
+      bGrad.addColorStop(0, "#6aa6ff");
+      bGrad.addColorStop(1, "#4ed7c8");
+      roundRect(ctx, bx, by, fillW, bh, 6);
+      ctx.fillStyle = bGrad;
+      ctx.fill();
+
+      /* Marker */
+      const mx = bx + (pct / 100) * bw;
+      ctx.beginPath();
+      ctx.arc(mx, by + bh / 2, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4c96b";
+      ctx.fill();
+      ctx.strokeStyle = "#07111f";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      /* Insights line */
+      const insText = insights.map(function (it) { return it.icon + " " + it.text; }).join("     ");
+      ctx.fillStyle = "#a7b6c8";
+      ctx.font = "500 15px " + font;
+      ctx.fillText(insText, 84, cardY + 108);
+
+      cardY += cardH + gap;
+    }
+
+    /* Footer */
+    ctx.fillStyle = "#f4c96b";
+    ctx.font = "600 14px " + font;
+    ctx.fillText(str.normLabel, 56, H - 72);
+
+    ctx.fillStyle = "#a7b6c8";
+    ctx.font = "500 13px " + font;
+    ctx.fillText(str.references.join(" · "), 56, H - 48);
+    ctx.fillText(str.disclaimer, 56, H - 26);
+
+    const dataUrl = canvas.toDataURL("image/png");
+
+    if (triggerDownload !== false) {
+      try {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = str.exportFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {
+        /* Safe fallback for headless environments */
+      }
+    }
+
+    return dataUrl;
+  }
+
+  function reset() {
+    state.index = 0;
+    state.answers = [];
+    state.advancing = false;
+    state.currentResult = null;
+    showView("view-start");
+  }
+
+  function startQuiz() {
+    state.index = 0;
+    state.answers = [];
+    state.advancing = false;
+    showView("view-quiz");
+    renderQuestion();
+  }
+
+  function bindStaticStrings() {
+    const str = t();
+    setText("brand-name", str.brandName);
+    setText("brand-sub", str.brandSub);
+    setText("header-privacy", str.privacyBadge);
+    setText("start-privacy", str.privacyBadge);
+    setText("report-privacy", str.privacyBadge);
+    setText("start-eyebrow", str.startEyebrow);
+    setText("start-title", str.startTitle);
+    setText("start-sub", str.startSub);
+    setText("btn-start", str.startBtn);
+    setText("btn-back", str.backBtn);
+    setText("quiz-kicker", str.quizKicker);
+    setText("report-eyebrow", str.reportEyebrow);
+    setText("report-title", str.reportTitle);
+    setText("btn-export", str.exportBtn);
+    setText("btn-retake", str.retakeBtn);
+    setText("radar-caption", str.radarCaption);
+    setText("edu-eyebrow", str.eduEyebrow);
+    setText("footer-eyebrow", str.footerEyebrow);
+    setText("footer-norm", str.normLabel);
+    setText("footer-disclaimer", str.disclaimer);
+
+    const group = $("scale-group");
+    if (group) group.setAttribute("aria-label", str.scaleGroupLabel);
+
+    const refsHost = $("footer-refs");
+    if (refsHost) {
+      refsHost.innerHTML = "";
+      for (let i = 0; i < str.references.length; i++) {
+        const span = document.createElement("span");
+        span.textContent = str.references[i];
+        refsHost.appendChild(span);
+      }
+    }
+  }
+
+  function init() {
+    bindStaticStrings();
+    buildHowToIcons();
+    buildScaleButtons();
+
+    const startBtn = $("btn-start");
+    if (startBtn) startBtn.addEventListener("click", startQuiz);
+
+    const backBtn = $("btn-back");
+    if (backBtn) backBtn.addEventListener("click", handleBack);
+
+    const exportBtn = $("btn-export");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        exportPNG(true);
+      });
+    }
+
+    const retakeBtn = $("btn-retake");
+    if (retakeBtn) retakeBtn.addEventListener("click", reset);
+
+    document.addEventListener("keydown", function (e) {
+      const quizView = $("view-quiz");
+      if (!quizView || !quizView.classList.contains("is-active")) return;
+      if (e.key >= "1" && e.key <= "5") {
+        const val = Number(e.key);
+        const btn = document.querySelector('.dot-btn[data-value="' + val + '"]');
+        handleAnswer(val, btn);
+      } else if (e.key === "Backspace" || e.key === "ArrowLeft") {
+        handleBack();
+      }
+    });
+  }
+
+  /* Required automated acceptance test hook */
+  window.__deepscan = {
+    BANK: BANK,
+    I18N: I18N,
+    scoreAnswers: scoreAnswers,
+    renderReport: renderReport,
+    exportPNG: function () { return exportPNG(false); },
+    reset: reset
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
