@@ -82,8 +82,22 @@ AI_DISCLOSURE_PATTERNS = (
 )
 
 
-def _run(cmd: list[str], text: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=text)
+def _run(cmd: list[str], text: bool = True,
+         timeout: float = 120) -> subprocess.CompletedProcess:
+    # Bounded deliberately: the job-feed deploy runs this suite, and an unbounded
+    # ffmpeg/tesseract child once spun at 100% CPU and silently consumed a whole
+    # 30-minute refresh budget. A timeout degrades to a failed result, never a hang.
+    try:
+        return subprocess.run(cmd, capture_output=True, text=text, timeout=timeout,
+                              stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired as e:
+        def _txt(v):
+            if v is None:
+                return ''
+            return v.decode('utf-8', 'replace') if isinstance(v, bytes) else str(v)
+        return subprocess.CompletedProcess(
+            cmd, 124, _txt(e.stdout),
+            _txt(e.stderr) + f'\nTIMEOUT: killed after {timeout}s')
 
 
 def sha256_of(path: Path) -> str:

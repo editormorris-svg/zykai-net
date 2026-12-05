@@ -45,7 +45,7 @@ def make_clip(dest: Path, seconds: float = 2.0, draw: str | None = None,
         '-vf', vf, '-af', f'volume={audio_db}dB',
         '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', str(dest),
-    ], capture_output=True)
+    ], capture_output=True, timeout=120, stdin=subprocess.DEVNULL)
 
 
 @unittest.skipUnless(HAS_FFMPEG, 'ffmpeg/ffprobe required for media gate regression fixtures')
@@ -67,6 +67,11 @@ class GateRegressionTests(unittest.TestCase):
         make_clip(cls.dup_b, pattern='smptehdbars', audio_db=-18.0)
         cls.distinct = cls.tmp / 'distinct.mp4'
         make_clip(cls.distinct, pattern='testsrc2')
+
+    @classmethod
+    def tearDownClass(cls):
+        # Without this every run leaks a /tmp/zyk-gate-test-* dir (10+ were found).
+        shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_gate_b_passes_valid_clip(self):
         res = gate.gate_b(self.valid)
